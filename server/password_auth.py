@@ -108,6 +108,8 @@ async def verify_password(password: str, encoded: str) -> bool:
 
 
 def registration_secret_matches(supplied: str) -> bool:
+    if not REGISTRATION_SECRET:
+        return False
     return hmac.compare_digest(supplied.encode("utf-8"), REGISTRATION_SECRET.encode("utf-8"))
 
 

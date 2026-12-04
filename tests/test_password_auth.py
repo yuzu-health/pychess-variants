@@ -40,6 +40,10 @@ class PasswordHashTestCase(unittest.TestCase):
             self.assertFalse(registration_secret_matches("letmein "))
             self.assertFalse(registration_secret_matches(""))
 
+    def test_unset_registration_secret_closes_signup(self):
+        with patch("password_auth.REGISTRATION_SECRET", ""):
+            self.assertFalse(registration_secret_matches(""))
+
 
 class PasswordAuthRouteTestCase(AioHTTPTestCase):
     async def get_application(self):

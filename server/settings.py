@@ -61,7 +61,8 @@ SESSION_GAMEPLAY_GRACE = 3600 * 24
 SESSION_COOKIE_MAX_AGE = MAX_AGE + SESSION_GAMEPLAY_GRACE
 
 # Username/password accounts. New accounts require the shared registration secret.
-REGISTRATION_SECRET = os.getenv("REGISTRATION_SECRET", "stayhealthy")
+# With no secret set, sign-up is closed.
+REGISTRATION_SECRET = os.getenv("REGISTRATION_SECRET", "")
 # Third-party OAuth sign-in (Lichess/Lishogi/Google/Discord) bypasses the registration
 # secret, so it stays off unless explicitly enabled.
 OAUTH_LOGIN_ENABLED = os.getenv("OAUTH_LOGIN_ENABLED") == "true"
